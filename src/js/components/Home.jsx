@@ -1,4 +1,17 @@
 import React, { useState } from "react";
+const TaskItem = (taskprops) => {
+	const [hover, setHover] = useState(!true)
+	return <li key={taskprops.id} className="list-group-item d-flex justify-content-between align-items-center" onMouseEnter={() => setHover(true)} onMouseLeave={() => setHover(false)}>
+		{taskprops.text}
+
+		{(hover && <button
+			className="btn btn-danger btn-sm"
+			onClick={() => taskprops.onDelete(taskprops.id)}
+		>
+			<i className="fa-solid fa-trash-can"></i>
+		</button>)}
+	</li>
+}
 
 const Home = () => {
 	const [tasks, setTasks] = useState([]);
@@ -37,20 +50,12 @@ const Home = () => {
 							/>
 							{tasks.length === 0 ? (
 								<div className="text-center text-muted">
-									<p><strong>Add job</strong></p>
+									<p><strong>No hay tareas, añadir tareas</strong></p>
 								</div>
 							) : (
 								<ul className="list-group">
 									{tasks.map(task => (
-										<li key={task.id} className="list-group-item d-flex justify-content-between align-items-center">
-											{task.text}
-											<button
-												className="btn btn-danger btn-sm"
-												onClick={() => deleteTask(task.id)}
-											>
-												<i class="fa-solid fa-trash-can"></i>
-											</button>
-										</li>
+										<TaskItem key={task.id} text={task.text} id={task.id} onDelete={deleteTask} />
 									))}
 								</ul>
 							)}
