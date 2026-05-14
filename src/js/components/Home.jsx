@@ -29,7 +29,7 @@ const Home = () => {
 	};
 
 	const itemsLeft = tasks.length;
-	const itemsText = itemsLeft === 1 ? "item left" : "items left";
+	const itemsText = itemsLeft === 1 ? "Tarea restante" : "Tareas restantes";
 
 	return (
 		<div className="container mt-5">
@@ -43,7 +43,7 @@ const Home = () => {
 							<input
 								type="text"
 								className="form-control mb-3"
-								placeholder="Add a new task..."
+								placeholder="Añadir tareas..."
 								value={newTask}
 								onChange={(e) => setNewTask(e.target.value)}
 								onKeyPress={addTask}
